@@ -1,0 +1,8 @@
+# Altium local history, logs and previews
+History/
+Project Logs for */
+__Previews/
+*.SchDocPreview
+*.PcbDocPreview
+# Working backups
+Claude outputs/

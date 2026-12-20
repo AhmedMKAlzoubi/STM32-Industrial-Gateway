@@ -1,0 +1,7 @@
+FABRICATION NOTES - STM32 Industrial Gateway Rev A (Dec 2026)
+
+1. 4-layer, 1.6 mm: L1 Top / L2 GND plane / L3 PWR (3.3V) plane / L4 Bottom.
+2. Via-in-pad on C4, C15, C39, C40: vias must be filled and capped (planarized).
+3. Inner planes GP1/GP2 are negative-polarity Gerbers.
+4. Drill files: Excellon, inch 2:5, same origin as Gerbers; plated and non-plated holes in separate files.
+5. USB (90 ohm diff) and Ethernet (100 ohm diff) pairs routed on Top only, referenced to L2 GND.

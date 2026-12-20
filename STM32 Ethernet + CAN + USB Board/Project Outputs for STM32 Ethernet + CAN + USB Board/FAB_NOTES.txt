@@ -1,0 +1,7 @@
+FABRICATION NOTES - STM32 Industrial Gateway Rev A (Dec 2026)
+
+1. 4-layer board, 120 x 100 mm: L1 Top / L2 GND plane / L3 PWR (3.3V) plane / L4 Bottom.
+2. Inner planes GP1 (GND) and GP2 (PWR) are negative-polarity Gerbers.
+3. VIA-IN-PAD at C4, C15, C39, C40: vias must be FILLED AND CAPPED (plated over).
+4. Drill files: Excellon, inch 2:5, plated and non-plated holes in separate files; plated slots in SlotHoles-Plated.
+5. Design-only portfolio board: not fabricated.

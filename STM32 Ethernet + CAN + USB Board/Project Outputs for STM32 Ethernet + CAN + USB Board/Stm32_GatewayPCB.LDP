@@ -1,0 +1,4 @@
+Layer Pairs Export File for PCB: C:\Users\Ahmed\Desktop\STM32 Ethernet + CAN + USB Board altium\STM32 Ethernet + CAN + USB Board\Stm32_GatewayPCB.PcbDoc
+LayersSetName=Top_Bot_Plated_Thru_Holes|DrillFile=stm32_gatewaypcb-roundholes-plated.txt|DrillLayers=gtl,gp1,gp2,gbl
+LayersSetName=Top_Bot_Plated_Slot_Holes|DrillFile=stm32_gatewaypcb-slotholes-plated.txt|DrillLayers=gtl,gp1,gp2,gbl
+LayersSetName=Top_Bot_NonPlated_Thru_Holes|DrillFile=stm32_gatewaypcb-roundholes-nonplated.txt|DrillLayers=gtl,gp1,gp2,gbl

@@ -1,0 +1,887 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 { 
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body { 
+			font-family : segoe ui;
+		}
+
+		td, th {  
+			padding: 0.5em;
+			text-align : left;
+		}
+		th { 
+			background-color : #EEEEEE;
+		
+		}
+		th.column1, td.column1 { 
+			width : 50%; 
+		}
+
+        th.column2, td.column2 {
+            width : 25%;
+        }
+
+		table { 
+			width : 100%; 
+            font-size: 0.9em;
+		}
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 5em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error { 
+			color : red;
+			font-weight : bold;
+		}	
+		tr.onmouseout_odd { 
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+			
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);		
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {	
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}	
+	</script><title>Footprint Comparison Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\ADDevelop\Templates\AD_logo.png
+		"><a href="dxpprocess://Client:SetupPreferences?Server=PCB|PageName=Reports" class="customize"><acronym title="dxpprocess://Client:SetupPreferences?Server=PCB|PageName=Reports">customize</acronym></a><h1>Footprint Comparison Report</h1>
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">12/20/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">2:53:43 AM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\Ahmed\Desktop\STM32 Ethernet + CAN + USB Board altium\STM32 Ethernet + CAN + USB Board\Stm32_GatewayPCB.PcbDoc" class="file"><acronym title="C:\Users\Ahmed\Desktop\STM32 Ethernet + CAN + USB Board altium\STM32 Ethernet + CAN + USB Board\Stm32_GatewayPCB.PcbDoc">C:\Users\Ahmed\Desktop\STM32 Ethernet + CAN + USB Board altium\STM32 Ethernet + CAN + USB Board\Stm32_GatewayPCB.PcbDoc</acronym></a></td>
+</tr>
+</table><a name="IDKWUSHZQ4KWSAG54LO4URUBOXUGEJ1VRGNDAFDDBCVMAQLDWQ33UP"><h2>Contents</h2></a><p class="contents_level1"><a href="#IDKWUSHZQ4KWSAG54LO4URUBOXUGEJ1VRGNDAFDDBCVMAQLDWQ33UP">Contents</a></p>
+<p class="contents_level1"><a href="#IDRQHOKHYR3L1HDDO43A2C5BT1UGFLHDUOE2HERWBBZQXYUZYNNYCP">Components Status Summary</a></p>
+<p class="contents_level2"><a href="#IDDFVC3ELLTZBID5SPIWPOTZKUMPLEC3UBZIWUPYBFI0PBZLZUNAIJ">Unmatched Components List<br></a></p>
+<p class="contents_level2"><a href="#IDPRPWUTGVYWXEHLRPBEMNBMCJDOCLKPXYWSCTYQOHLDAKV5CLEUDD">Matched Components List<br></a></p>
+<p class="contents_level1"><a href="#IDJPJYFO5PH5YCLU2DKSRIMJX11OSMOXOZB0M2OIPCUDBGYGNVXI1K">Components Details</a></p>
+<p class="contents_level2"><a href="#IDV3F1PQ2V25KOB5KRPYODVXAFODXINDGBNZBQO5LJ4UXPFYFFF3VL">PCB Difference Details<br></a></p><br><a name="IDRQHOKHYR3L1HDDO43A2C5BT1UGFLHDUOE2HERWBBZQXYUZYNNYCP"><h2>Components Status Summary</h2></a><h2>Unmatched Components List</h2><a name="IDDFVC3ELLTZBID5SPIWPOTZKUMPLEC3UBZIWUPYBFI0PBZLZUNAIJ"><table>
+<tr>
+<th class="column1">Designator</th>
+<th class="column2">Footprint</th>
+<th class="column3">Footprint reference</th>
+<th class="column4">Path to reference Library</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C15</td>
+<td style="Width:20%" class="column2">CAPC1005X56X25LL10T15</td>
+<td style="Width:20%" class="column3">CAPC1005X56X25LL10T15</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C17</td>
+<td style="Width:20%" class="column2">CAPC1608X90X40ML10T20</td>
+<td style="Width:20%" class="column3">CAPC1608X90X40ML10T20</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C28</td>
+<td style="Width:20%" class="column2">CAPC1608X90X40ML10T20</td>
+<td style="Width:20%" class="column3">CAPC1608X90X40ML10T20</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C30</td>
+<td style="Width:20%" class="column2">GRM31-0_2_MFG</td>
+<td style="Width:20%" class="column3">GRM31-0_2_MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C31</td>
+<td style="Width:20%" class="column2">CAPPR65-350-1150X800X1250</td>
+<td style="Width:20%" class="column3">CAPPR65-350-1150X800X1250</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C32</td>
+<td style="Width:20%" class="column2">CAPC1005X56X25LL10T15</td>
+<td style="Width:20%" class="column3">CAPC1005X56X25LL10T15</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C33</td>
+<td style="Width:20%" class="column2">CAPC1005X56X25LL10T15</td>
+<td style="Width:20%" class="column3">CAPC1005X56X25LL10T15</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C34</td>
+<td style="Width:20%" class="column2">CAPPR65-500-2000X1000X2200</td>
+<td style="Width:20%" class="column3">CAPPR65-500-2000X1000X2200</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C38</td>
+<td style="Width:20%" class="column2">CAPC1608X90X40NL10T20</td>
+<td style="Width:20%" class="column3">CAPC1608X90X40NL10T20</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C39</td>
+<td style="Width:20%" class="column2">CAPC1608X90X40NL10T20</td>
+<td style="Width:20%" class="column3">CAPC1608X90X40NL10T20</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C40</td>
+<td style="Width:20%" class="column2">CAPC1608X90X40NL10T20</td>
+<td style="Width:20%" class="column3">CAPC1608X90X40NL10T20</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D3</td>
+<td style="Width:20%" class="column2">DIO_5KSMC36AH</td>
+<td style="Width:20%" class="column3">DIO_5KSMC36AH</td>
+<td style="Width:60%" class="column4">C:\Users\Ahmed\Downloads\5KSMC36AH.IntLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">J1</td>
+<td style="Width:20%" class="column2">691709710303</td>
+<td style="Width:20%" class="column3">691709710303</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">J5</td>
+<td style="Width:20%" class="column2">691709710303</td>
+<td style="Width:20%" class="column3">691709710303</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R23</td>
+<td style="Width:20%" class="column2">FP-RT0402-0_35-MFG</td>
+<td style="Width:20%" class="column3">FP-RT0402-0_35-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R28</td>
+<td style="Width:20%" class="column2">RESC6331X65N</td>
+<td style="Width:20%" class="column3">RESC6331X65N</td>
+<td style="Width:60%" class="column4">C:\Users\Ahmed\Downloads\RC2512FK-07150RL.IntLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R30</td>
+<td style="Width:20%" class="column2">FP-RN73R1E-MFG</td>
+<td style="Width:20%" class="column3">FP-RN73R1E-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U4</td>
+<td style="Width:20%" class="column2">FP-C04-143-MFG</td>
+<td style="Width:20%" class="column3">FP-C04-143-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U7</td>
+<td style="Width:20%" class="column2">FP-UJ-6-IPC_A</td>
+<td style="Width:20%" class="column3">FP-UJ-6-IPC_A</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><h2>Matched Components List</h2><a name="IDPRPWUTGVYWXEHLRPBEMNBMCJDOCLKPXYWSCTYQOHLDAKV5CLEUDD"><table>
+<tr>
+<th class="column1">Designator</th>
+<th class="column2">Footprint</th>
+<th class="column3">Footprint reference</th>
+<th class="column4">Footprint to reference Library</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C1</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C2</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C3</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C4</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C5</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C6</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C7</td>
+<td style="Width:20%" class="column2">CAPC0603(1608)100_L</td>
+<td style="Width:20%" class="column3">CAPC0603(1608)100_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C8</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C9</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C10</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C11</td>
+<td style="Width:20%" class="column2">CAPC1608X90X35ML15T15</td>
+<td style="Width:20%" class="column3">CAPC1608X90X35ML15T15</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C12</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C16</td>
+<td style="Width:20%" class="column2">CAPC1608X90X40ML10T20</td>
+<td style="Width:20%" class="column3">CAPC1608X90X40ML10T20</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C18</td>
+<td style="Width:20%" class="column2">CAPC1005X56X25LL10T15</td>
+<td style="Width:20%" class="column3">CAPC1005X56X25LL10T15</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C19</td>
+<td style="Width:20%" class="column2">CAPC1005X56X25LL10T15</td>
+<td style="Width:20%" class="column3">CAPC1005X56X25LL10T15</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C20</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C21</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C22</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C23</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C24</td>
+<td style="Width:20%" class="column2">CAPC0603(1608)100_L</td>
+<td style="Width:20%" class="column3">CAPC0603(1608)100_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C25</td>
+<td style="Width:20%" class="column2">CAPC0402(1005)60_L</td>
+<td style="Width:20%" class="column3">CAPC0402(1005)60_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C26</td>
+<td style="Width:20%" class="column2">CAPC1608X90X35ML15T15</td>
+<td style="Width:20%" class="column3">CAPC1608X90X35ML15T15</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C27</td>
+<td style="Width:20%" class="column2">CAPC1608X90X40ML10T20</td>
+<td style="Width:20%" class="column3">CAPC1608X90X40ML10T20</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C29</td>
+<td style="Width:20%" class="column2">FP-CC0603-DA-MFG</td>
+<td style="Width:20%" class="column3">FP-CC0603-DA-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C35</td>
+<td style="Width:20%" class="column2">CAPC2013X145X50ML20T25</td>
+<td style="Width:20%" class="column3">CAPC2013X145X50ML20T25</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C36</td>
+<td style="Width:20%" class="column2">CAPC2013X145X50ML20T25</td>
+<td style="Width:20%" class="column3">CAPC2013X145X50ML20T25</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C37</td>
+<td style="Width:20%" class="column2">CAPC1608X90X40NL10T20</td>
+<td style="Width:20%" class="column3">CAPC1608X90X40NL10T20</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D1</td>
+<td style="Width:20%" class="column2">ONSC-SOT-23-3-318-08_V</td>
+<td style="Width:20%" class="column3">ONSC-SOT-23-3-318-08_V</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D2</td>
+<td style="Width:20%" class="column2">FP-SOD123F-MFG</td>
+<td style="Width:20%" class="column3">FP-SOD123F-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D4</td>
+<td style="Width:20%" class="column2">FP-SOD123F-MFG</td>
+<td style="Width:20%" class="column3">FP-SOD123F-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D5</td>
+<td style="Width:20%" class="column2">TVS_SMF26A</td>
+<td style="Width:20%" class="column3">TVS_SMF26A</td>
+<td style="Width:60%" class="column4">C:\Users\Ahmed\Downloads\SMF26A.IntLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D6</td>
+<td style="Width:20%" class="column2">TVS_SMF26A</td>
+<td style="Width:20%" class="column3">TVS_SMF26A</td>
+<td style="Width:60%" class="column4">C:\Users\Ahmed\Downloads\SMF26A.IntLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">DS1</td>
+<td style="Width:20%" class="column2">EVRL-0603-2_V</td>
+<td style="Width:20%" class="column3">EVRL-0603-2_V</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">DS2</td>
+<td style="Width:20%" class="column2">FP-LTST-C191KGKT-MFG</td>
+<td style="Width:20%" class="column3">FP-LTST-C191KGKT-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">F1</td>
+<td style="Width:20%" class="column2">FUSE_MF-USMF005-2</td>
+<td style="Width:20%" class="column3">FUSE_MF-USMF005-2</td>
+<td style="Width:60%" class="column4">C:\Users\Ahmed\Downloads\MF-USMF005-2.IntLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">FB1</td>
+<td style="Width:20%" class="column2">FP-BLM18-0_15-t0_8-IPC_B</td>
+<td style="Width:20%" class="column3">FP-BLM18-0_15-t0_8-IPC_B</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">J2</td>
+<td style="Width:20%" class="column2">GCT_USB4105GFA120</td>
+<td style="Width:20%" class="column3">GCT_USB4105GFA120</td>
+<td style="Width:60%" class="column4">C:\Users\Ahmed\Downloads\USB4105GFA120.IntLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">J3</td>
+<td style="Width:20%" class="column2">PULS-J0-A_V</td>
+<td style="Width:20%" class="column3">PULS-J0-A_V</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">J4</td>
+<td style="Width:20%" class="column2">PHOE-1714955_V</td>
+<td style="Width:20%" class="column3">PHOE-1714955_V</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">L1</td>
+<td style="Width:20%" class="column2">INDC2013X105X50ML20T20</td>
+<td style="Width:20%" class="column3">INDC2013X105X50ML20T20</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">L2</td>
+<td style="Width:20%" class="column2">INDP125125X600N</td>
+<td style="Width:20%" class="column3">INDP125125X600N</td>
+<td style="Width:60%" class="column4">C:\Users\Ahmed\Downloads\SRR1260-680M.IntLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">P1</td>
+<td style="Width:20%" class="column2">SMTC-FTSH-105-01-L-DV-K_V</td>
+<td style="Width:20%" class="column3">SMTC-FTSH-105-01-L-DV-K_V</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R1</td>
+<td style="Width:20%" class="column2">RESC0402(1005)_L</td>
+<td style="Width:20%" class="column3">RESC0402(1005)_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R2</td>
+<td style="Width:20%" class="column2">RESC1005X40X25ML10T10</td>
+<td style="Width:20%" class="column3">RESC1005X40X25ML10T10</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R3</td>
+<td style="Width:20%" class="column2">RESC0402(1005)_L</td>
+<td style="Width:20%" class="column3">RESC0402(1005)_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R4</td>
+<td style="Width:20%" class="column2">RESC0402(1005)_L</td>
+<td style="Width:20%" class="column3">RESC0402(1005)_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R5</td>
+<td style="Width:20%" class="column2">RESC0402(1005)_L</td>
+<td style="Width:20%" class="column3">RESC0402(1005)_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R6</td>
+<td style="Width:20%" class="column2">RESC0402(1005)_L</td>
+<td style="Width:20%" class="column3">RESC0402(1005)_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R7</td>
+<td style="Width:20%" class="column2">RESC3116X65X40LL10T20</td>
+<td style="Width:20%" class="column3">RESC3116X65X40LL10T20</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R8</td>
+<td style="Width:20%" class="column2">FP-RN73R1E-MFG</td>
+<td style="Width:20%" class="column3">FP-RN73R1E-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R9</td>
+<td style="Width:20%" class="column2">FP-CH02016-MFG</td>
+<td style="Width:20%" class="column3">FP-CH02016-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R10</td>
+<td style="Width:20%" class="column2">FP-CH02016-MFG</td>
+<td style="Width:20%" class="column3">FP-CH02016-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R11</td>
+<td style="Width:20%" class="column2">RESC0402(1005)_L</td>
+<td style="Width:20%" class="column3">RESC0402(1005)_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R12</td>
+<td style="Width:20%" class="column2">RESC0402(1005)_L</td>
+<td style="Width:20%" class="column3">RESC0402(1005)_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R13</td>
+<td style="Width:20%" class="column2">FP-CH02016-MFG</td>
+<td style="Width:20%" class="column3">FP-CH02016-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R14</td>
+<td style="Width:20%" class="column2">FP-CH02016-MFG</td>
+<td style="Width:20%" class="column3">FP-CH02016-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R15</td>
+<td style="Width:20%" class="column2">RESC1005X40X25ML05T10</td>
+<td style="Width:20%" class="column3">RESC1005X40X25ML05T10</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R16</td>
+<td style="Width:20%" class="column2">RESC0402(1005)_L</td>
+<td style="Width:20%" class="column3">RESC0402(1005)_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R17</td>
+<td style="Width:20%" class="column2">RESC0402(1005)_L</td>
+<td style="Width:20%" class="column3">RESC0402(1005)_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R18</td>
+<td style="Width:20%" class="column2">RESC0402(1005)_L</td>
+<td style="Width:20%" class="column3">RESC0402(1005)_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R19</td>
+<td style="Width:20%" class="column2">RESC0603X28X15ML05T05</td>
+<td style="Width:20%" class="column3">RESC0603X28X15ML05T05</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R20</td>
+<td style="Width:20%" class="column2">RESC0603X28X15ML05T05</td>
+<td style="Width:20%" class="column3">RESC0603X28X15ML05T05</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R21</td>
+<td style="Width:20%" class="column2">RESC0402(1005)_L</td>
+<td style="Width:20%" class="column3">RESC0402(1005)_L</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R22</td>
+<td style="Width:20%" class="column2">FP-AC0603-IPC_B</td>
+<td style="Width:20%" class="column3">FP-AC0603-IPC_B</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R24</td>
+<td style="Width:20%" class="column2">RESC2013X50X35ML15T15</td>
+<td style="Width:20%" class="column3">RESC2013X50X35ML15T15</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R25</td>
+<td style="Width:20%" class="column2">FP-RT0603-MFG</td>
+<td style="Width:20%" class="column3">FP-RT0603-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R26</td>
+<td style="Width:20%" class="column2">FP-RT0603-MFG</td>
+<td style="Width:20%" class="column3">FP-RT0603-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R27</td>
+<td style="Width:20%" class="column2">RESC1608X55X25ML10T15</td>
+<td style="Width:20%" class="column3">RESC1608X55X25ML10T15</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R29</td>
+<td style="Width:20%" class="column2">RESC1608X55X25ML10T15</td>
+<td style="Width:20%" class="column3">RESC1608X55X25ML10T15</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">SW1</td>
+<td style="Width:20%" class="column2">OMRON-B3U-1000_V</td>
+<td style="Width:20%" class="column3">OMRON-B3U-1000_V</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">SW2</td>
+<td style="Width:20%" class="column2">OMRON-B3U-1000_V</td>
+<td style="Width:20%" class="column3">OMRON-B3U-1000_V</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U1</td>
+<td style="Width:20%" class="column2">FP-LQFP100-1L-MFG</td>
+<td style="Width:20%" class="column3">FP-LQFP100-1L-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U2</td>
+<td style="Width:20%" class="column2">FP-C04-057-SN-IPC_A</td>
+<td style="Width:20%" class="column3">FP-C04-057-SN-IPC_A</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U3</td>
+<td style="Width:20%" class="column2">SOT95P280X145-6N</td>
+<td style="Width:20%" class="column3">SOT95P280X145-6N</td>
+<td style="Width:60%" class="column4">C:\Users\Ahmed\Downloads\USBLC6-2SC6.IntLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U5</td>
+<td style="Width:20%" class="column2">DCY0004A_N</td>
+<td style="Width:20%" class="column3">DCY0004A_N</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U6</td>
+<td style="Width:20%" class="column2">TS7B_N</td>
+<td style="Width:20%" class="column3">TS7B_N</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U8</td>
+<td style="Width:20%" class="column2">FP-UJ-6-IPC_A</td>
+<td style="Width:20%" class="column3">FP-UJ-6-IPC_A</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">Y1</td>
+<td style="Width:20%" class="column2">XTAL_C5S8.000101530XR</td>
+<td style="Width:20%" class="column3">XTAL_C5S8.000101530XR</td>
+<td style="Width:60%" class="column4">Ahmed's Workspace</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">Y2</td>
+<td style="Width:20%" class="column2">FP-ABM8-MFG</td>
+<td style="Width:20%" class="column3">FP-ABM8-MFG</td>
+<td style="Width:60%" class="column4">Altium Content Vault</td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDJPJYFO5PH5YCLU2DKSRIMJX11OSMOXOZB0M2OIPCUDBGYGNVXI1K"><h2>Components Details</h2></a><h2>PCB Difference Details</h2><a name="IDV3F1PQ2V25KOB5KRPYODVXAFODXINDGBNZBQO5LJ4UXPFYFFF3VL"><table>
+<tr>
+<th class="column1">Designator</th>
+<th class="column2">Layers Containing Differences</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="Width:2%" class="column1">C15</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="Width:2%" class="column1">C17</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="Width:2%" class="column1">C28</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="Width:2%" class="column1">C30</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="Width:2%" class="column1">C31</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="Width:2%" class="column1">C32</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="Width:2%" class="column1">C33</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="Width:2%" class="column1">C34</td>
+<td class="column2">Top Overlay</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="Width:2%" class="column1">C38</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="Width:2%" class="column1">C39</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="Width:2%" class="column1">C40</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="Width:2%" class="column1">D3</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="Width:2%" class="column1">J1</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="Width:2%" class="column1">J5</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="Width:2%" class="column1">R23</td>
+<td class="column2">Mechanical 5, Mechanical 13</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="Width:2%" class="column1">R28</td>
+<td class="column2">Top Layer, Top Paste, Top Solder</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="Width:2%" class="column1">R30</td>
+<td class="column2">Mechanical 5</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="Width:2%" class="column1">U4</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="Width:2%" class="column1">U7</td>
+<td class="column2">Mechanical 13</td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>
